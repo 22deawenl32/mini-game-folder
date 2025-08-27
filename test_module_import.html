@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模块导入测试</title>
+    <script src="https://cdn.jsdelivr.net/npm/jsdom@22.1.0/dist/jsdom.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        #console {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            height: 400px;
+            overflow-y: auto;
+            font-family: monospace;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+        button {
+            padding: 8px 16px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>模块导入测试</h1>
+    <button onclick="testImport()">开始测试</button>
+    <div id="console"></div>
+
+    <script>
+        // 模拟Node.js环境
+        const { JSDOM } = require('jsdom');
+        const dom = new JSDOM('<!DOCTYPE html><html><body></body></html>');
+        global.window = dom.window;
+        global.document = dom.window.document;
+
+        // 模拟console输出到页面
+        const consoleDiv = document.getElementById('console');
+        const originalConsole = console;
+        console.log = function(message) {
+            const logElement = document.createElement('div');
+            logElement.textContent = `[LOG] ${message}`;
+            consoleDiv.appendChild(logElement);
+            originalConsole.log(message);
+        };
+        console.error = function(message) {
+            const logElement = document.createElement('div');
+            logElement.className = 'error';
+            logElement.textContent = `[ERROR] ${message}`;
+            consoleDiv.appendChild(logElement);
+            originalConsole.error(message);
+        };
+
+        // 测试函数
+        function testImport() {
+            consoleDiv.innerHTML = '';
+            console.log('开始测试模块导入...');
+
+            try {
+                // 模拟gameann.js中的导入
+                console.log('尝试导入 cpmj逻辑 模块...');
+                const cpmj逻辑 = require('../../subpackages/sub-dish-core/cpmjluoj.js');
+                console.log('成功导入 cpmj逻辑 模块', { methods: Object.keys(cpmj逻辑) });
+            } catch (e) {
+                console.error('导入 cpmj逻辑 模块失败:', e.message);
+                console.error('错误堆栈:', e.stack);
+            }
+
+            console.log('测试完成');
+        }
+    </script>
+</body>
+</html>

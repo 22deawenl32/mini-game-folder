@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>修复验证测试</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .button {
+            background-color: #07c160;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .button:hover {
+            background-color: #06ad56;
+        }
+        #output {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-radius: 4px;
+            height: 400px;
+            overflow-y: auto;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .success {
+            color: #07c160;
+        }
+        .error {
+            color: #e64340;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>修复验证测试</h1>
+        <button class="button" onclick="startTest()">开始测试</button>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        // 模拟微信小程序环境
+        window.wx = {
+            loadSubpackage: function(options) {
+                console.log('模拟加载分包:', options.name);
+                // 模拟分包加载成功
+                setTimeout(() => {
+                    options.success && options.success();
+                    options.complete && options.complete();
+                }, 500);
+            },
+            createCanvas: function() {
+                return document.createElement('canvas');
+            },
+            onLoad: function(callback) {
+                callback && callback();
+            },
+            getSystemInfoSync: function() {
+                return {}
+            }
+        };
+
+        // 重定向console.log到页面
+        const output = document.getElementById('output');
+        const originalLog = console.log;
+        const originalError = console.error;
+
+        console.log = function(message) {
+            originalLog.apply(console, arguments);
+            const logElement = document.createElement('div');
+            logElement.textContent = message;
+            output.appendChild(logElement);
+        };
+
+        console.error = function(message) {
+            originalError.apply(console, arguments);
+            const errorElement = document.createElement('div');
+            errorElement.className = 'error';
+            errorElement.textContent = message;
+            output.appendChild(errorElement);
+        };
+
+        // 加载测试脚本
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        }
+
+        // 启动测试
+        async function startTest() {
+            output.innerHTML = '开始加载测试脚本...\n';
+            try {
+                await loadScript('test_fix_validation.js');
+                output.innerHTML += '测试脚本加载成功，开始测试...\n';
+                // 延迟执行，确保脚本完全加载
+                setTimeout(() => {
+                    if (window.test_fix_validation && window.test_fix_validation.startTest) {
+                        window.test_fix_validation.startTest();
+                    } else {
+                        console.error('测试脚本未正确导出测试函数');
+                    }
+                }, 500);
+            } catch (error) {
+                console.error('测试脚本加载失败:', error);
+            }
+        }
+    </script>
+</body>
+</html>

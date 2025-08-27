@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分包图片加载测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .image-container {
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>分包图片加载测试</h1>
+
+    <div class="image-container">
+        <h2>背景图 (绝对路径)</h2>
+        <img id="bgImage1" src="/subpackages/sub-shejigame/images/shejibg.png" alt="背景图">
+        <p id="bgStatus1"></p>
+    </div>
+
+    <div class="image-container">
+        <h2>背景图 (相对路径)</h2>
+        <img id="bgImage2" src="subpackages/sub-shejigame/images/shejibg.png" alt="背景图">
+        <p id="bgStatus2"></p>
+    </div>
+
+    <div class="image-container">
+        <h2>厨师图 (绝对路径)</h2>
+        <img id="chefImage1" src="/subpackages/sub-shejigame/images/chushi.png" alt="厨师图">
+        <p id="chefStatus1"></p>
+    </div>
+
+    <div class="image-container">
+        <h2>厨师图 (相对路径)</h2>
+        <img id="chefImage2" src="subpackages/sub-shejigame/images/chushi.png" alt="厨师图">
+        <p id="chefStatus2"></p>
+    </div>
+
+    <script>
+        // 测试图片加载状态
+        function testImageLoad(imgId, statusId) {
+            const img = document.getElementById(imgId);
+            const status = document.getElementById(statusId);
+
+            img.onload = function() {
+                status.className = 'success';
+                status.textContent = '加载成功';
+            };
+
+            img.onerror = function() {
+                status.className = 'error';
+                status.textContent = '加载失败';
+            };
+        }
+
+        // 测试所有图片
+        testImageLoad('bgImage1', 'bgStatus1');
+        testImageLoad('bgImage2', 'bgStatus2');
+        testImageLoad('chefImage1', 'chefStatus1');
+        testImageLoad('chefImage2', 'chefStatus2');
+    </script>
+</body>
+</html>

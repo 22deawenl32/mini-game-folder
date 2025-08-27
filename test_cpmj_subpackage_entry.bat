@@ -1,0 +1,1 @@
+powershell -Command "Write-Host '开始测试cpmj分包模块导入...'; node .\test_cpmj_subpackage_entry.js; if ($LASTEXITCODE -eq 0) { Write-Host '测试完成，无错误' } else { Write-Host '测试失败，错误代码: $LASTEXITCODE' }; pause"

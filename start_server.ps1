@@ -1,0 +1,1 @@
+Start-Process -FilePath "cmd.exe" -ArgumentList "/c start_simple.bat" -WorkingDirectory "C:\Users\ZhuanZ(无密码)\WeChatProjects\minigame-5"

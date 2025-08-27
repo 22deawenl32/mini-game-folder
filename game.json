@@ -1,0 +1,74 @@
+{
+  "deviceOrientation": "portrait",
+  "subpackages": [
+    {
+      "name": "sub-daizhi",
+      "root": "subpackages/sub-daizhi/",
+      "independent": false
+    },
+    {
+      "name": "sub-cook",
+      "root": "subpackages/sub-cook/",
+      "independent": false
+    },
+    {
+      "name": "sub-caiban",
+      "root": "subpackages/sub-caiban/",
+      "independent": false
+    },
+    {
+      "name": "sub-diaoyu",
+      "root": "subpackages/sub-diaoyu/",
+      "independent": false
+    },
+    {
+      "name": "sub-clk",
+      "root": "subpackages/sub-clk/",
+      "independent": false
+    },
+    {
+      "name": "sub-dish-core",
+      "root": "subpackages/sub-dish-core/",
+      "independent": false
+    },
+    {
+      "name": "sub-shejigame",
+      "root": "subpackages/sub-shejigame/",
+      "independent": false
+    },
+    {
+      "name": "sub-wacai",
+      "root": "subpackages/sub-wacai/",
+      "independent": false
+    },
+    {
+      "name": "sub-yinye",
+      "root": "subpackages/sub-yinye/",
+      "independent": false
+    },
+    {
+      "name": "sub-ok",
+      "root": "subpackages/sub-ok/",
+      "independent": false
+    },
+    {
+      "name": "sub-keren",
+      "root": "subpackages/sub-keren/",
+      "independent": false
+    }
+  ],
+  "preloadRule": {
+    "code/game/gameluoj.js": {
+      "network": "all",
+      "packages": [
+        "sub-caiban",
+        "sub-daizhi",
+        "sub-dish-core",
+        "sub-cook",  
+        "sub-clk",
+        "sub-ok",
+        "sub-keren"    
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "description": "项目配置文件",
+  "miniprogramRoot": "./",  
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": false,  
+    "newFeature": true,
+    "debug": true, 
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "coverView": false,
+    "enhance": false,
+    "showShadowRootInWxmlPanel": false,
+    "packNpmManually": false,  
+    "packNpmRelationList": [],
+    "useCompilerModule": false,  
+    "ignoreUploadUnusedFiles": true,
+    "minifyWXML": true
+  },
+  "compileType": "game",
+  "libVersion": "2.24.0",  
+  "condition": {},
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  },
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "appid": "wxaf4ef895c38a0c96"
+}
